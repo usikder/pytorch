@@ -1598,9 +1598,12 @@ _cupti_monitor.enable_hes_early()
         self.assertIn("OK", p.stdout)
 
 
+@unittest.skipIf(
+    not TEST_CUDA, "requires a CUDA build (native cupti monitor extension)"
+)
 class TestCuptiMonitorNative(TestCase):
     """The monitor's native buffer-pool / v2-record-layout callbacks driven directly
-    via ctypes -- pure C++, no CUDA/cupti-python."""
+    via ctypes -- pure C++ (no cupti-python), but the extension is built only on CUDA builds."""
 
     @skipIfTorchDynamo("native ctypes/CUPTI probe; nothing to compile")
     def test_cupti_monitor_buffer_pool_reuse(self):
