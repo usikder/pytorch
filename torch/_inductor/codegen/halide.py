@@ -339,6 +339,10 @@ class HalideOverrides(OpOverrides):
         return f"hl.select(({a}>{b})|hl.is_nan({a}), {a}, {b}) if {a.name}.type().is_float() else hl.max({a}, {b})"
 
     @staticmethod
+    def fmaximum(a, b):
+        return f"hl.max({a}, {b})"
+
+    @staticmethod
     # pyrefly: ignore [bad-override]
     def where(a, b, c):
         if hasattr(b, "name"):
